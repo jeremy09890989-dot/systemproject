@@ -2,7 +2,7 @@
 
 沿著新北市石碇區永安里的山路，從一間土屋、一面彩繪牆和一杯茶，認識水庫興建前後的村落生活。遊客可操作手繪地圖上的蚱蜢，也能掃描現場 QR Code，直接閱讀七個地點的故事。
 
-[開啟網站](https://yongandiscovery.vercel.app/) · [從永安國小開始](https://yongandiscovery.vercel.app/?spot=School)
+[開啟網站](https://systemproject-lovat.vercel.app/) · [從永安國小開始](https://systemproject-lovat.vercel.app/?spot=School)
 
 ## 怎麼使用
 
@@ -17,13 +17,13 @@
 
 | 入口 | 主題 | 導覽計算的參考地標 | 原音 |
 | --- | --- | --- | --- |
-| [千島湖觀賞點](https://yongandiscovery.vercel.app/?spot=Telescope) | 水庫與遷村 | [千島湖觀景台](https://www.openstreetmap.org/node/2687911035) | 有 |
-| [白石坡道](https://yongandiscovery.vercel.app/?spot=Trees) | 孩子的上學路 | [永安步道北口](https://www.openstreetmap.org/node/4432259498) | — |
-| [失落村莊](https://yongandiscovery.vercel.app/?spot=Village) | 被水淹沒的聚落 | [永安步道南口](https://www.openstreetmap.org/node/4432264710)，請留在開放步道 | 有 |
-| [木造樓梯](https://yongandiscovery.vercel.app/?spot=Bridge) | 山路與日常 | [舊校舍旁階梯路口](https://www.openstreetmap.org/way/899801277)，材質待確認 | — |
-| [永安國小](https://yongandiscovery.vercel.app/?spot=School) | 從土屋到校舍 | [永安國小舊校舍](https://www.openstreetmap.org/way/899801276) | 有 |
-| [茶行](https://yongandiscovery.vercel.app/?spot=Shop) | 紅茶、包種與東方美人 | [永安茶棧](https://www.openstreetmap.org/node/2562399065)，作為茶文化參考點 | 有 |
-| [彩繪牆](https://yongandiscovery.vercel.app/?spot=Wall) | 壁畫裡的村落記憶 | [永安國小舊校舍](https://www.openstreetmap.org/way/899801276) | 有 |
+| [千島湖觀賞點](https://systemproject-lovat.vercel.app/?spot=Telescope) | 水庫與遷村 | [千島湖觀景台](https://www.openstreetmap.org/node/2687911035) | 有 |
+| [白石坡道](https://systemproject-lovat.vercel.app/?spot=Trees) | 孩子的上學路 | [永安步道北口](https://www.openstreetmap.org/node/4432259498) | — |
+| [失落村莊](https://systemproject-lovat.vercel.app/?spot=Village) | 被水淹沒的聚落 | [永安步道南口](https://www.openstreetmap.org/node/4432264710)，請留在開放步道 | 有 |
+| [木造樓梯](https://systemproject-lovat.vercel.app/?spot=Bridge) | 山路與日常 | [舊校舍旁階梯路口](https://www.openstreetmap.org/way/899801277)，材質待確認 | — |
+| [永安國小](https://systemproject-lovat.vercel.app/?spot=School) | 從土屋到校舍 | [永安國小舊校舍](https://www.openstreetmap.org/way/899801276) | 有 |
+| [茶行](https://systemproject-lovat.vercel.app/?spot=Shop) | 紅茶、包種與東方美人 | [永安茶棧](https://www.openstreetmap.org/node/2562399065)，作為茶文化參考點 | 有 |
+| [彩繪牆](https://systemproject-lovat.vercel.app/?spot=Wall) | 壁畫裡的村落記憶 | [永安國小舊校舍](https://www.openstreetmap.org/way/899801276) | 有 |
 
 地標資料來自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，依 ODbL 授權使用。步道資訊可參考[千島湖周邊步道](https://hiking.biji.co/index.php?act=detail&id=130&q=trail)。
 
@@ -38,7 +38,7 @@
 
 繁體中文、簡體中文、英文及日文提供完整故事。韓文、西班牙文、法文、德文、越南文和印尼文提供摘要。支援 Translator API 的裝置可使用額外機器翻譯。瀏覽器會記住語言偏好，錄音保留居民的原聲。
 
-例如掃描 `/stories/School.txt?guide=1`，Vercel 會把使用者帶回首頁並傳入 `spot=School`。程式會開啟對應的卷軸。測試日文版可用 `/?spot=School&lang=ja`。沿用現場 QR 牌時請保留原網域、代號和轉址規則。
+新版 QR Code 直接使用 `https://systemproject-lovat.vercel.app/?spot=School` 這類網址。參數 `spot` 指定故事，七個入口見上表。本站也支援 `/stories/School.txt?guide=1` 這類舊路徑。舊網域印出的 QR Code 仍由原網域管理者控制。測試日文版可用 `/?spot=School&lang=ja`。沿用現場 QR 牌時請保留原網域、代號和轉址規則。
 
 ## 程式結構
 
@@ -46,7 +46,7 @@
 | --- | --- |
 | `index.html` | 首頁、版面、導覽面板與地圖延遲載入 |
 | `sketch.js` | p5.js 地圖、角色移動、景點判定與解鎖動畫 |
-| `guide-data.js` | 七站的多語名稱、完整故事和摘要 |
+| `guide-data.js` | 七站的多語名稱、完整故事、摘要與原音檔路徑 |
 | `language.js` | 語言偏好、網址解析、卷軸、原音播放 |
 | `navigation.js` | 地標座標、距離、方位、定位與步行連結 |
 | `vercel.json` | 七張 QR Code 的轉址規則 |
@@ -61,6 +61,8 @@ python3 -m http.server 8000
 ```
 
 開啟 [本機首頁](http://localhost:8000/) 或 [本機永安國小](http://localhost:8000/?spot=School)。手機定位需使用 HTTPS 或瀏覽器允許的 localhost。正式 QR 轉址請在 Vercel 預覽部署測試。
+
+修改故事時，請編輯 `guide-data.js` 的 `names` 和 `texts`。前端直接讀取這兩組資料，`stories/` 保留原始文字。若新增原音，請把音檔放進 `audio/`，再把該站的 `audio` 設為檔案路徑。更新英文故事後，也要更新 `language.js` 的翻譯快取版本。
 
 修改地標時，更新 `navigation.js` 的 `waypoints`，順序為緯度、經度、中文名稱、英文名稱。取得現場圖釘後，請同步更新上表。手繪地圖的相對座標只用於點擊判定。
 

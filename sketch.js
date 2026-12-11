@@ -45,7 +45,7 @@ const spots = [
     { name: "Bridge", label: "木造樓梯", nx: 0.745, ny: 0.275, nrx: 0.110, nry: 0.120, unlocked: false },
     { name: "School", label: "永安國小", nx: 0.915, ny: 0.140, nrx: 0.095, nry: 0.100, unlocked: false },
     { name: "Shop", label: "茶行", nx: 0.915, ny: 0.890, nrx: 0.090, nry: 0.105, unlocked: false },
-    { name: "wall", label: "彩繪牆", nx: 0.490, ny: 0.215, nrx: 0.095, nry: 0.085, unlocked: false }
+    { name: "Wall", label: "彩繪牆", nx: 0.490, ny: 0.215, nrx: 0.095, nry: 0.085, unlocked: false }
 ];
 
 let pendingSpot = null; // 目前正要前往的景點
@@ -54,7 +54,9 @@ let justArrived = false; // 避免重複觸發到達事件
 function preload() {
     bgImg = loadImage('map.jpg');
 
-    jumpSound = new Audio('sounds/hop.mp4');
+    jumpSound = new Audio();
+    jumpSound.preload = 'none';
+    jumpSound.src = 'sounds/hop.mp4';
 
 }
 
@@ -68,10 +70,21 @@ function setup() {
     // 寶箱在左上角
     chest.x = 140;
     chest.y = 120;
-    if(homeScreen.hidden===false || mode==="story") noLoop();
+    if (!homeScreen.hidden || mode === 'story' || document.querySelector('#directions').open) noLoop();
 }
 
-function windowResized(){ if(rig) resizeCanvas(windowWidth,windowHeight); }
+// 旋轉手機時同步換算目前位置和目的地，讓蚱蜢繼續走向原先點選的景點。
+function windowResized() {
+    if (!rig || !width || !height) return;
+    const nextWidth = window.innerWidth;
+    const nextHeight = window.innerHeight;
+    if (!nextWidth || !nextHeight || (width === nextWidth && height === nextHeight)) return;
+    for (const point of [rig.pos, rig.target]) {
+        point.x *= nextWidth / width;
+        point.y *= nextHeight / height;
+    }
+    resizeCanvas(nextWidth, nextHeight);
+}
 
 function draw() {
     // 背景

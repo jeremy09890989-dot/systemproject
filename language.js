@@ -13,7 +13,8 @@ const query=new URLSearchParams(location.search);
 let savedLanguage;
 try { savedLanguage=localStorage.getItem('yongan-language'); } catch {}
 let locale=languages.indexOf([query.get('lang'),savedLanguage,...navigator.languages.map(tag=>/^zh-(CN|SG|Hans)/i.test(tag)?'zh-Hans':tag.split('-')[0]),'zh'].find(l=>languages.includes(l)));
-const placeKey = spot => spot.name==='wall'?'Wall':spot.name;
+// 地圖與 QR Code 共用景點代號，避免音檔或畫面翻譯影響網址。
+const placeKey = spot => spot.name;
 function applyLanguage(){
  const t=ui[locale];
  languageBox.value=languages[locale];
@@ -47,7 +48,7 @@ function renderStory(spot){
  }));
  if(voice.dataset.place!==id){
    voice.pause();voice.removeAttribute('src');voice.dataset.place=id;
-   findEl('#narration').hidden=['Trees','Bridge'].includes(id);
+   findEl('#narration').hidden = !places[id].audio;
    voice.hidden=true;findEl('#voice-label').hidden=false;
    voice.load();
  }
@@ -57,10 +58,23 @@ function renderStory(spot){
  findEl('#paper').scrollTop=0;
  updateAddress(spot);
 }
-findEl('#voice-label').onclick=()=>{
- voice.hidden=false;findEl('#voice-label').hidden=true;
- voice.src='audio/'+voice.dataset.place.toLowerCase()+'.m4a';
- voice.play().catch(()=>{});
+// 使用者按下播放才下載原音。切換景點時，忽略上一段錄音的延遲回應。
+const playVoice = findEl('#voice-label');
+playVoice.onclick = async () => {
+  const id = voice.dataset.place;
+  const source = places[id]?.audio;
+  if (!source) return;
+  voice.hidden = false;
+  playVoice.hidden = true;
+  voice.src = source;
+  try {
+    await voice.play();
+  } catch (error) {
+    if (voice.dataset.place !== id || error.name === 'AbortError') return;
+    voice.hidden = true;
+    playVoice.hidden = false;
+    showStatus(locale === 0 ? '錄音暫時無法播放，請再試一次' : 'Audio unavailable. Please retry.');
+  }
 };
 function openDirect(spot){
  showExplore(false);
@@ -160,5 +174,9 @@ async function machineOptions(){
 machineOptions();
 document.addEventListener('visibilitychange',()=>{
  if(!rig)return;
- if(document.hidden||!homeScreen.hidden||!reader.hidden)noLoop();else loop();
+ if (document.hidden || !homeScreen.hidden || !reader.hidden || findEl('#directions').open) {
+   noLoop();
+ } else {
+   loop();
+ }
 });

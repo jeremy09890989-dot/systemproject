@@ -1,12 +1,14 @@
 // WGS84 public landmarks, independent of the illustrated map's pixel coordinates.
+// 校舍與彩繪牆共用參考點，實測牆面座標後再分開設定。
+const schoolSite = [24.9343626, 121.6605981, '永安國小舊校舍', 'Former Yongan school'];
 const waypoints = {
   Telescope: [24.9343459, 121.6439977, '千島湖觀景台', 'Thousand Island Lake viewpoint'],
   Trees: [24.9318333, 121.6499363, '永安步道北口', 'Yongan Trail north entrance'],
   Village: [24.9270256, 121.6541615, '永安步道南口', 'Yongan Trail south entrance'],
   Bridge: [24.9341103, 121.6599397, '舊校舍旁階梯路口', 'Steps near the former school'],
-  School: [24.9343626, 121.6605981, '永安國小舊校舍', 'Former Yongan school'],
+  School: schoolSite,
   Shop: [24.9330418, 121.6461823, '永安茶棧', 'Yongan Tea House'],
-  Wall: [24.9343626, 121.6605981, '永安國小舊校舍', 'Former Yongan school']
+  Wall: schoolSite
 };
 
 function measureRoute([lat1, lng1], [lat2, lng2]) {
@@ -16,7 +18,8 @@ function measureRoute([lat1, lng1], [lat2, lng2]) {
   const delta = (lng2 - lng1) * rad;
   const h = Math.sin((b - a) / 2) ** 2 +
     Math.cos(a) * Math.cos(b) * Math.sin(delta / 2) ** 2;
-  const meters = 12742000 * Math.asin(Math.min(1, Math.sqrt(h)));
+  const earthRadiusMeters = 6371000;
+  const meters = 2 * earthRadiusMeters * Math.asin(Math.min(1, Math.sqrt(h)));
   const east = Math.sin(delta) * Math.cos(b);
   const north = Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(delta);
   return { meters, degrees: (Math.atan2(east, north) / rad + 360) % 360 };
@@ -141,7 +144,15 @@ function measureRoute([lat1, lng1], [lat2, lng2]) {
     if (rig && reader.hidden && homeScreen.hidden && !document.hidden) loop();
   };
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && panel.open) panel.close();
+    // 立即取消定位，避免手機切到背景後還有尚未處理的定位回呼。
+    if (document.hidden && panel.open) {
+      stopLocation();
+      panel.close();
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    stopLocation();
+    if (panel.open) panel.close();
   });
   document.addEventListener('yongan-language', translate);
   translate();
