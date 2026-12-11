@@ -36,6 +36,8 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      height: 100vh;
+      height: 100dvh;
     }
 
     .screen[hidden] {
@@ -200,7 +202,7 @@
 
     /* 互動地圖 */
     #explore-screen {
-      background: #111;
+      background: #3d5337;
     }
 
     #sketch {
@@ -363,6 +365,15 @@
     #reading { justify-content:center; padding:14px; border-radius:14px; background:#e4eedc; font-weight:700; font-size:18px }
     #bearing { font: bold 30px/36px system-ui; width:36px; text-align:center; direction:ltr }
     #walking:not([hidden]) { display:block; text-align:center; text-decoration:none }
+    @media (max-width: 380px) {
+      .home-button { left: max(10px, env(safe-area-inset-left)); gap: 6px; padding: 10px 11px; font-size: 13px; }
+      #home-button { max-width: 42vw; }
+      #language { right: max(10px, env(safe-area-inset-right)); max-width: 44vw; padding-inline: 9px; font-size: 14px; }
+      #map-directions { left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100vw - 20px); padding: 10px 14px; font-size: 14px; }
+      #directions { width: calc(100vw - 24px); padding: 16px; }
+      #directions header { gap: 8px; }
+      #directions h2 { font-size: 19px; }
+    }
     #directions footer { font-size:12px; margin-top:10px; text-align:center }
     #directions footer a { color:inherit }
   </style>

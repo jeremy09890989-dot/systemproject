@@ -31,6 +31,7 @@ let chest = {
     y: 0,
     w: 120,
     h: 90,
+    scale: 1,
     bouncing: false,
     t: 0
 };
@@ -65,11 +66,10 @@ function setup() {
     const cnv = createCanvas(windowWidth, windowHeight);
     cnv.parent('sketch');
 
-    rig = new RiderBug(createVector(width * 0.2, height * 0.6));
+    const map = getMapBounds();
+    rig = new RiderBug(createVector(map.x + map.w * 0.2, map.y + map.h * 0.6));
 
-    // 寶箱在左上角
-    chest.x = 140;
-    chest.y = 120;
+    positionChest();
     if (!homeScreen.hidden || mode === 'story' || document.querySelector('#directions').open) noLoop();
 }
 
@@ -79,19 +79,46 @@ function windowResized() {
     const nextWidth = window.innerWidth;
     const nextHeight = window.innerHeight;
     if (!nextWidth || !nextHeight || (width === nextWidth && height === nextHeight)) return;
+    const oldMap = getMapBounds(width, height);
+    const nextMap = getMapBounds(nextWidth, nextHeight);
     for (const point of [rig.pos, rig.target]) {
-        point.x *= nextWidth / width;
-        point.y *= nextHeight / height;
+        const mapX = constrain((point.x - oldMap.x) / oldMap.w, 0, 1);
+        const mapY = constrain((point.y - oldMap.y) / oldMap.h, 0, 1);
+        point.x = nextMap.x + mapX * nextMap.w;
+        point.y = nextMap.y + mapY * nextMap.h;
     }
     resizeCanvas(nextWidth, nextHeight);
+    positionChest();
+}
+
+// Fit the landscape map into the screen without stretching it on portrait phones.
+function getMapBounds(viewWidth = width, viewHeight = height) {
+    const imageWidth = bgImg?.width || 1496;
+    const imageHeight = bgImg?.height || 1093;
+    const scale = min(viewWidth / imageWidth, viewHeight / imageHeight);
+    const mapWidth = imageWidth * scale;
+    const mapHeight = imageHeight * scale;
+    return {
+        x: (viewWidth - mapWidth) / 2,
+        y: (viewHeight - mapHeight) / 2,
+        w: mapWidth,
+        h: mapHeight
+    };
+}
+
+function positionChest() {
+    const map = getMapBounds();
+    chest.x = map.x + map.w * 0.1;
+    chest.y = map.y + map.h * 0.13;
+    chest.scale = map.w / 1232;
 }
 
 function draw() {
     // 背景
+    background(61, 83, 55);
     if (bgImg) {
-        image(bgImg, 0, 0, width, height);
-    } else {
-        background(160, 200, 180);
+        const map = getMapBounds();
+        image(bgImg, map.x, map.y, map.w, map.h);
     }
 
     const dt = min(1 / 30, deltaTime / 1000);
@@ -204,15 +231,18 @@ function touchStarted(event) {
 
 // 設定跳躍落點，並判斷該位置是否位於景點範圍內。
 function getSpotScreenArea(spot) {
+    const map = getMapBounds();
     return {
-        x: spot.nx * width,
-        y: spot.ny * height,
-        rx: spot.nrx * width,
-        ry: spot.nry * height
+        x: map.x + spot.nx * map.w,
+        y: map.y + spot.ny * map.h,
+        rx: spot.nrx * map.w,
+        ry: spot.nry * map.h
     };
 }
 
 function selectSpot(mx, my) {
+    const map = getMapBounds();
+    if (mx < map.x || mx > map.x + map.w || my < map.y || my > map.y + map.h) return;
     let closest = null;
     let bestDist = 99999;
 
@@ -548,7 +578,7 @@ function drawChest(dt) {
 
     push();
     translate(chest.x, chest.y + lift);
-    scale(s);
+    scale(s * chest.scale);
     rectMode(CENTER);
     // 底座
     fill(150, 100, 60);
