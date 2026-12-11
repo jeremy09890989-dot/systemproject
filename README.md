@@ -44,13 +44,17 @@
 
 | 檔案 | 負責功能 |
 | --- | --- |
-| `index.html` | 首頁、版面、導覽面板與地圖延遲載入 |
-| `sketch.js` | p5.js 地圖、角色移動、景點判定與解鎖動畫 |
-| `guide-data.js` | 七站的多語名稱、完整故事、摘要與原音檔路徑 |
-| `language.js` | 語言偏好、網址解析、卷軸、原音播放 |
-| `navigation.js` | 地標座標、距離、方位、定位與步行連結 |
-| `vercel.json` | 七張 QR Code 的轉址規則 |
-| `assets/`、`audio/`、`sounds/`、`libraries/` | 圖片、口述錄音、音效與前端函式庫 |
+| `index.html` | 首頁設計、網頁版面、介面切換、導覽面板與地圖延遲載入 |
+| `sketch.js` | p5.js 互動地圖、蚱蜢角色繪製與移動、景點判定、解鎖與卷軸動畫 |
+| `guide-data.js` | 七個景點的多語名稱、完整故事、摘要與原音檔路徑 |
+| `language.js` | 多語切換、機器翻譯與快取、語言偏好儲存、網址參數解析、故事顯示與原音播放 |
+| `navigation.js` | 景點經緯度、直線距離計算、方位角計算、GPS 即時定位與 Google Maps 步行導覽連結 |
+| `vercel.json` | 七個景點的舊版 QR Code 網址轉址規則 |
+| `assets/` | 地圖及其他圖片素材 |
+| `audio/` | 居民口述故事原音檔 |
+| `sounds/` | 互動音效 |
+| `libraries/` | p5.js 等前端函式庫 |
+| `stories/` | 原始故事文字檔案 |
 
 ## 本機執行與驗收
 
