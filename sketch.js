@@ -231,6 +231,7 @@ function keyReleased() {
 }
 
 function keyPressed(event) {
+    if (document.querySelector('#directions').open) return;
     if (!rig || homeScreen.hidden === false || ['SELECT','AUDIO'].includes(event.target.tagName)) return;
     // 故事模式：B 收進寶箱
     if (mode === 'story' && (key === 'b' || key === 'B')) {

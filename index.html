@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#80a95d" />
 
-  <title>永安秘境探索</title>
+  <title>systemproject ｜ 永安秘境探索</title>
   <style>
     :root {
       --cream: #fff6d9;
@@ -335,7 +335,27 @@
     #strip{flex-wrap:wrap}#return-map{max-width:48%}
     .start-button{max-width:90vw;min-width:0}
     @media(max-width:500px){html:not([lang="zh-Hant"]) #home-title{font-size:clamp(30px,9vw,46px)}.eyebrow{letter-spacing:0}.eyebrow:after,.eyebrow:before{width:18px}}
-    </style>
+        .directions-open, #directions button, #walking {
+      background:#214b38; color:#fff9e3; border:0; border-radius:24px;
+      padding:11px 18px; min-height:44px; font:700 16px system-ui; cursor:pointer;
+    }
+    #map-directions { position:fixed; z-index:200; bottom:max(12px,env(safe-area-inset-bottom)); left:14px; box-shadow:0 3px 14px #152e2655 }
+    #paper .directions-open { margin-top:14px }
+    #directions { width:min(420px,94vw); max-height:90dvh; overflow:auto; border:1px solid #b6a57c;
+      border-radius:24px; padding:20px; background:#fff9e8; color:#234735; font:16px/1.5 system-ui; }
+    #directions::backdrop { background:#0e241cc2 }
+    #directions header,#reading { display:flex; align-items:center; gap:14px; justify-content:space-between }
+    #directions h2 { font-size:22px; margin:0 }
+    #directions #dismiss { background:transparent; color:#214b38; padding:0; width:44px; font-size:28px }
+    #directions label { display:block; margin:13px 0 4px; font-weight:700 }
+    #directions select { width:100%; font:inherit; padding:9px; background:white; color:#173d2c; border:1px solid #acb9a6; border-radius:10px }
+    #directions p,#directions small { display:block; margin:6px 0 10px; font-size:14px; color:#495f50 }
+    #reading { justify-content:center; padding:14px; border-radius:14px; background:#e4eedc; font-weight:700; font-size:18px }
+    #bearing { font: bold 30px/36px system-ui; width:36px; text-align:center; direction:ltr }
+    #walking:not([hidden]) { display:block; text-align:center; text-decoration:none }
+    #directions footer { font-size:12px; margin-top:10px; text-align:center }
+    #directions footer a { color:inherit }
+  </style>
 
   </head>
 
@@ -359,6 +379,7 @@
       <span class="arrow" aria-hidden="true">←</span>
       <span>回到首頁</span>
     </button>
+    <button class="directions-open" id="map-directions" type="button">距離與方向</button>
   </main>
 
   <script src="sketch.js"></script>
@@ -411,6 +432,7 @@
   <div id="sheet">
     <div id="strip"><select id="place"></select><button id="return-map" type="button"></button></div>
     <div id="paper" tabindex="0">
+      <button class="directions-open" type="button">距離與方向</button>
       <h2 id="story-title"></h2>
       <div id="narration" hidden><button id="voice-label" type="button"></button><audio id="voice" controls preload="none"></audio></div>
       <div id="paragraphs"></div>
@@ -420,6 +442,21 @@
 <script src="guide-data.js"></script>
 <div id="notice" role="status"></div>
 <script src="language.js"></script>
+<dialog id="directions" aria-labelledby="nav-heading">
+  <header><h2 id="nav-heading"></h2><button id="dismiss" type="button">×</button></header>
+  <label for="origin"></label>
+  <select id="origin"></select>
+  <p id="from-name"></p>
+  <button id="gps" type="button"></button>
+  <label for="destination"></label>
+  <select id="destination"></select>
+  <p id="to-name"></p>
+  <div id="reading"><span id="bearing" aria-hidden="true">↑</span><output></output></div>
+  <small></small>
+  <a id="walking" target="_blank" rel="noopener noreferrer"></a>
+  <footer>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
+</dialog>
+<script src="navigation.js"></script>
 </body>
 
 </html>

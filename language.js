@@ -19,13 +19,14 @@ function applyLanguage(){
  languageBox.value=languages[locale];
  document.documentElement.lang=locale===0?'zh-Hant':languages[locale];
  document.documentElement.dir=["ar","fa","he","ur","ps","sd","ug","yi"].includes(languages[locale])?"rtl":"ltr";
- document.title=t[1];
+ document.title='systemproject ｜ '+t[1];
  ['.eyebrow','#home-title','.tagline','#start-button','#home-button span:last-child','#return-map','#voice-label'].forEach((selector,i)=>findEl(selector).textContent=t[i]);
  placeBox.setAttribute('aria-label',t[7]);
  languageBox.setAttribute('aria-label',t[8]);
  homeButton.setAttribute('aria-label',t[4]);
  exploreScreen.setAttribute('aria-label',t[9]);
  for(const s of spots) s.label=places[placeKey(s)].names[locale];
+ document.dispatchEvent(new Event('yongan-language'));
  if(!reader.hidden) renderStory(scrollAnim.spot);
 }
 function updateAddress(spot){
@@ -38,7 +39,7 @@ function updateAddress(spot){
 function renderStory(spot){
  const id=placeKey(spot);
  const lines=places[id].texts[locale].split(/\n/).map(x=>x.trim()).filter(Boolean);
- document.title=spot.label+' ｜ '+ui[locale][1];
+ document.title=spot.label+' ｜ '+ui[locale][1]+' ｜ systemproject';
  placeBox.replaceChildren(...spots.map(s=>new Option(s.label,placeKey(s),false,s===spot)));
  findEl('#story-title').textContent=lines.shift();
  findEl('#paragraphs').replaceChildren(...lines.map(line=>{
@@ -70,7 +71,7 @@ function openDirect(spot){
 function hideStory(){
  voice.pause();voice.removeAttribute('src');voice.load();delete voice.dataset.place;
  exploreScreen.append(homeButton);
- reader.hidden=true;document.title=ui[locale][1];updateAddress(null);
+ reader.hidden=true;document.title='systemproject ｜ '+ui[locale][1];updateAddress(null);
 }
 let generation=0,statusTimer;
 function showStatus(msg){
