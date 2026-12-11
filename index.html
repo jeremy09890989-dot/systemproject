@@ -203,9 +203,25 @@
     /* 互動地圖 */
     #explore-screen {
       background: #3d5337;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    #explore-screen::before {
+      position: absolute;
+      inset: -18px;
+      z-index: -1;
+      content: "";
+      background:
+        linear-gradient(135deg, rgba(24, 45, 28, 0.3), rgba(72, 104, 57, 0.16) 52%, rgba(24, 45, 28, 0.38)),
+        url("map.jpg") center / cover no-repeat;
+      filter: blur(12px);
+      transform: scale(1.02);
     }
 
     #sketch {
+      position: relative;
+      z-index: 1;
       display: flex;
       width: 100%;
       height: 100%;

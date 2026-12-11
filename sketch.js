@@ -114,8 +114,8 @@ function positionChest() {
 }
 
 function draw() {
-    // 背景
-    background(61, 83, 55);
+    // Keep the fitted map crisp while CSS fills the unused portrait area with a soft-focus backdrop.
+    clear();
     if (bgImg) {
         const map = getMapBounds();
         image(bgImg, map.x, map.y, map.w, map.h);
