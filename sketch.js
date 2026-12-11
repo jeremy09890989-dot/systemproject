@@ -68,6 +68,7 @@ function setup() {
 
     const map = getMapBounds();
     rig = new RiderBug(createVector(map.x + map.w * 0.2, map.y + map.h * 0.6));
+    fitRiderToMap(map);
 
     positionChest();
     if (!homeScreen.hidden || mode === 'story' || document.querySelector('#directions').open) noLoop();
@@ -89,6 +90,7 @@ function windowResized() {
     }
     resizeCanvas(nextWidth, nextHeight);
     positionChest();
+    fitRiderToMap(nextMap);
 }
 
 // Fit the landscape map into the screen without stretching it on portrait phones.
@@ -111,6 +113,12 @@ function positionChest() {
     chest.x = map.x + map.w * 0.1;
     chest.y = map.y + map.h * 0.13;
     chest.scale = map.w / 1232;
+}
+
+function fitRiderToMap(map = getMapBounds()) {
+    if (!rig) return;
+    rig.size = min(120, map.w * 0.24);
+    rig.hopAmp = rig.size * 0.05;
 }
 
 function draw() {
