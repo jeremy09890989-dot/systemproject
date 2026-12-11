@@ -4,6 +4,14 @@
 
 [開啟網站](https://systemproject-lovat.vercel.app/) · [從永安國小開始](https://systemproject-lovat.vercel.app/?spot=School)
 
+<p align="center">
+  <a href="https://systemproject-lovat.vercel.app/">
+    <img src="assets/website-qr.svg" alt="永安秘境探索網站 QR Code" width="180" />
+  </a>
+  <br />
+  掃描 QR Code，立即開始探索永安。
+</p>
+
 ## 怎麼使用
 
 1. 在首頁選擇語言，按「開始探索」。點一下景點，蚱蜢抵達後會打開故事卷軸。
